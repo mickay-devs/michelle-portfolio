@@ -12,12 +12,11 @@ import Footer from './components/Footer'
 export default function App() {
   const [active, setActive] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [isDark, setIsDark] = useState(() => localStorage.getItem('portfolio-theme') === 'dark')
+  const [isDark, setIsDark] = useState(false)
   const themeTransitionTimer = useRef(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
-    localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light')
   }, [isDark])
 
   const toggleTheme = () => {

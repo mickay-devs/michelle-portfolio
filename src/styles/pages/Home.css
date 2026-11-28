@@ -1,26 +1,45 @@
 @layer components {
+  /* ---------- Page ----------
+     container-type lets everything inside size itself from the space the hero actually has
+     (the screen minus the sidebar), not from the whole window. */
   .home-page {
     --pink: rgb(var(--color-primary));
     --pink-rgb: var(--color-primary);
-    @apply relative isolate flex min-h-screen items-center justify-center overflow-hidden py-16 text-center;
+    @apply relative isolate flex min-h-screen w-full items-center justify-center overflow-hidden text-center;
+    padding-block: clamp(32px, 8vh, 80px);
+    padding-block: clamp(32px, 8svh, 80px);
+    container-type: inline-size;
     background-color: rgb(var(--color-page));
     color: rgb(var(--color-text));
   }
 
   /* ---------- Centered content ---------- */
-  .home-center { @apply relative z-10 mx-auto flex w-full max-w-[860px] flex-col items-center; }
+  .home-center { @apply relative z-10 mx-auto flex w-full max-w-[1000px] flex-col items-center; }
 
-  /* Three words, one per line, sized so the whole hero fits the screen height */
+  /* Three words, one per line. The size follows both the available width and the screen height,
+     so the hero fits on small laptops and stays bold on wide screens. */
   .home-title {
     @apply m-0 flex flex-col font-heading font-extrabold leading-[1.02] tracking-[-0.04em] text-portfolio-ink;
-    font-size: clamp(48px, min(11vw, 17vh), 132px);
+    font-size: clamp(44px, min(11vw, 17vh), 132px);            /* older browsers */
+    font-size: clamp(44px, min(18cqw, 17svh), 150px);
   }
+  .home-title span { @apply whitespace-nowrap; }
   .home-title-accent { color: var(--pink); }
 
-  .home-sub { @apply m-0 mt-8 max-w-[34ch] text-[clamp(18px,2.2vw,24px)] leading-snug text-portfolio-muted; }
+  .home-sub {
+    @apply m-0 max-w-[34ch] leading-snug text-portfolio-muted;
+    margin-top: clamp(16px, 3.5vh, 32px);
+    margin-top: clamp(16px, 3.5svh, 32px);
+    font-size: clamp(18px, 2.2vw, 24px);                       /* older browsers */
+    font-size: clamp(17px, 2.6cqw, 26px);
+  }
 
-  /* Same buttons as the About page ("button button-dark" + "hero3-link"), same 32px / 24px spacing */
-  .home-actions { @apply mt-8 flex flex-wrap items-center justify-center gap-6; }
+  /* Same buttons as the About page */
+  .home-actions {
+    @apply flex flex-wrap items-center justify-center gap-x-6 gap-y-4;
+    margin-top: clamp(20px, 4vh, 32px);
+    margin-top: clamp(20px, 4svh, 32px);
+  }
 
   /* ---------- Background decoration (behind everything) ---------- */
   .home-bg { @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden; }
@@ -43,11 +62,11 @@
   .home-glow-b { @apply -left-[8%] -top-[10%] h-[380px] w-[380px]; background: rgb(120 100 255 / 0.12); }
   .home-glow-c { @apply -bottom-[12%] -right-[8%] h-[360px] w-[360px]; background: rgb(var(--pink-rgb) / 0.1); }
 
-  /* Concentric rings around the headline */
+  /* Concentric rings around the headline; widths follow the hero, never the whole window */
   .home-ring { @apply left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border; }
-  .home-ring-1 { width: min(520px, 90vw); border-color: rgb(var(--pink-rgb) / 0.2); }
-  .home-ring-2 { width: min(820px, 135vw); border-style: dashed; border-color: rgb(var(--pink-rgb) / 0.14); }
-  .home-ring-3 { width: min(1120px, 180vw); border-color: rgb(var(--color-border) / 0.55); }
+  .home-ring-1 { width: min(520px, 90vw); width: min(520px, 88cqw); border-color: rgb(var(--pink-rgb) / 0.2); }
+  .home-ring-2 { width: min(820px, 135vw); width: min(820px, 128cqw); border-style: dashed; border-color: rgb(var(--pink-rgb) / 0.14); }
+  .home-ring-3 { width: min(1120px, 180vw); width: min(1120px, 170cqw); border-color: rgb(var(--color-border) / 0.55); }
 
   /* Floating glyphs: ? for curiosity, ✦ for creativity, { } and </> for code */
   .home-glyph {
@@ -93,20 +112,43 @@
     .home-rise { animation: none; }
   }
 
-  /* ---------- Breakpoints ---------- */
-  @media (max-width: 1050px) {
-    .home-glyph-1 { @apply left-[5%]; }
-    .home-glyph-2 { @apply right-[6%]; }
-    .home-glyph-3 { @apply left-[4%]; }
-    .home-glyph-4 { @apply right-[5%]; }
+  /* ---------- Sized by the hero's own width ----------
+     These steps respond to the space beside the sidebar, so a tablet with a sidebar
+     is treated like a narrow screen, even though the window itself is wide. */
+
+  /* Tablet-sized hero (and small laptop windows): glyphs move out toward the edges, smaller glows */
+  @container (max-width: 760px) {
+    .home-glow-a { @apply h-[440px] w-[440px]; }
+    .home-glow-b, .home-glow-c { @apply h-[300px] w-[300px]; }
+    .home-glyph-1 { @apply left-[4%] top-[13%]; }
+    .home-glyph-2 { @apply right-[5%] top-[10%]; }
+    .home-glyph-3 { @apply bottom-[12%] left-[5%]; }
+    .home-glyph-4 { @apply bottom-[10%] right-[5%]; }
+    .home-dot { @apply hidden; }
   }
-  @media (max-width: 700px) {
-    .home-page { @apply min-h-[calc(100svh-64px)] px-[22px] py-12; }
-    .home-title { font-size: clamp(48px, 16vw, 84px); }
-    .home-glyph-3, .home-glyph-4, .home-plus-a, .home-ring-3 { @apply hidden; }
+
+  /* Phone-sized hero: keep only two glyphs, drop the outer ring and the finer grid */
+  @container (max-width: 520px) {
+    .home-glow-a { @apply h-[320px] w-[320px]; }
+    .home-glow-b, .home-glow-c { @apply h-[220px] w-[220px]; }
     .home-glyph { @apply h-9 min-w-9 text-xs; }
-    .home-glyph-1 { @apply left-[6%] top-[9%]; }
-    .home-glyph-2 { @apply right-[6%] top-[12%]; }
+    .home-glyph-3, .home-glyph-4, .home-plus-a, .home-ring-3 { @apply hidden; }
+    .home-glyph-1 { @apply left-[6%] top-[8%]; }
+    .home-glyph-2 { @apply right-[6%] top-[10%]; }
+    .home-sub { @apply max-w-[30ch]; }
+    .home-lines { background-size: 40px 40px; }
+  }
+
+  /* ---------- Window-based adjustments ---------- */
+  /* Phones: the sticky top bar takes 64px, so the hero fills what is left */
+  @media (max-width: 700px) {
+    .home-page { @apply min-h-[calc(100svh-64px)] px-[22px]; }
+  }
+
+  /* Short windows (phones in landscape, very small laptops): drop the floating decoration and tighten up */
+  @media (max-height: 520px) {
+    .home-glyph, .home-plus, .home-dot { @apply hidden; }
+    .home-page { padding-block: 28px; }
   }
 }
 

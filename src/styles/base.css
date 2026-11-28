@@ -36,10 +36,10 @@
 }
 @layer utilities { .font-heading { font-family:var(--font-heading); } }
 @layer components {
-  .main-content { @apply ml-[300px]; }
+  .main-content { @apply ml-[260px]; }
   .section-wrap { @apply px-[clamp(32px,8vw,120px)]; }
   .side-label,.kicker,.eyebrow,.section-index,.scroll-cue,.card-number,.visual-caption { @apply font-body text-xs font-medium tracking-[0.04em]; }
-  .button { @apply inline-flex items-center gap-3 rounded-full px-6 py-3.5 font-heading text-sm font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none; }
+  .button { @apply inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-heading text-[13px] font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none; }
   .button-dark { @apply bg-gradient-to-r from-portfolio-primary to-portfolio-accent text-portfolio-on-primary shadow-md hover:brightness-105; }
   .button-outline { @apply border-0 bg-transparent text-portfolio-ink hover:bg-transparent hover:text-portfolio-accent hover:shadow-none; }
   .content-section { @apply py-[100px] pt-[105px]; }

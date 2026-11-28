@@ -1,35 +1,78 @@
 @layer components {
-  .sidebar { @apply fixed inset-y-0 left-0 z-20 flex w-[300px] flex-col overflow-y-auto border-r border-portfolio-border bg-portfolio-ice px-7 py-8 text-portfolio-ink; }
+  .sidebar { @apply fixed inset-y-0 left-0 z-20 flex w-[260px] flex-col overflow-y-auto border-r border-portfolio-border bg-portfolio-ice px-6 py-8 text-portfolio-ink; }
+
+  /* ---------- Avatar: a thin pink ring, set slightly off the photo ---------- */
   .avatar { @apply block h-11 w-11 shrink-0 rounded-full border border-portfolio-border object-cover object-center; }
   .avatar-sm { @apply h-9 w-9; }
+  .sidebar .avatar { @apply h-12 w-12 border-0 ring-2 ring-portfolio-primary/70 ring-offset-2 ring-offset-portfolio-ice; }
+
+  /* ---------- Profile ---------- */
   .side-profile { @apply grid gap-4 border-b border-portfolio-border pb-6; }
-  .side-profile-header { @apply flex min-w-0 items-center gap-2; }
+  .side-profile-header { @apply flex min-w-0 items-center gap-3; }
   .brand { @apply flex min-w-0 flex-1 items-center gap-3 rounded-sm; }
   .brand-text { @apply min-w-0; }
-  .brand-name { @apply block truncate font-heading text-[14px] font-semibold leading-tight; }
+  .brand-name { @apply block truncate font-heading text-[15px] font-semibold leading-tight; }
   .brand-role { @apply mt-1 block truncate text-xs text-portfolio-muted; }
-  .side-profile-header .theme-toggle { @apply h-9 w-9 shrink-0 justify-center p-0; }
+  .side-profile-header .theme-toggle { @apply h-9 w-9 shrink-0 justify-center rounded-full p-0; }
   .side-profile-header .theme-toggle span { @apply sr-only; }
-  .side-nav { @apply relative mb-6 mt-7 grid gap-0.5; }
-  .side-nav::before { content:''; @apply absolute inset-y-0 left-0 w-px bg-portfolio-border; }
-  .side-nav a { @apply relative flex items-start gap-3 py-2.5 pl-4 pr-2 font-heading text-sm font-medium leading-snug text-portfolio-muted transition duration-200 hover:translate-x-1 hover:text-portfolio-ink motion-reduce:transform-none motion-reduce:transition-none; }
-  .side-nav svg { @apply mt-0.5 shrink-0; }
+
+  /* ---------- Navigation: every row is the same height, so one marker can glide between them ---------- */
+  .side-nav { @apply relative mb-6 mt-7 grid; --item: 2.75rem; }
+  .side-nav::before { content: ''; @apply absolute inset-y-0 left-0 w-px bg-portfolio-border; }
+  .side-marker {
+    @apply pointer-events-none absolute left-0 top-0 h-11 w-full rounded-r-lg bg-portfolio-soft transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none;
+    transform: translateY(calc(var(--i, 0) * var(--item)));
+  }
+  .side-marker::before { content: ''; @apply absolute inset-y-0 left-0 w-0.5 bg-portfolio-primary; }
+  .side-marker.is-hidden { @apply opacity-0; }
+  .side-nav a { @apply relative z-[1] flex h-11 items-center gap-3 pl-4 pr-2 font-heading text-sm font-medium leading-none text-portfolio-muted transition duration-200 hover:translate-x-1 hover:text-portfolio-ink motion-reduce:transform-none motion-reduce:transition-none; }
+  .side-nav svg { @apply shrink-0; }
   .side-nav a.active { @apply font-semibold text-portfolio-ink; }
   .side-nav a.active svg { @apply text-portfolio-primary; }
-  .side-nav a.active::before { content:''; @apply absolute inset-y-0 left-0 w-0.5 bg-portfolio-primary; }
-  .side-bottom { @apply mt-auto pt-6; }
-  .side-bottom>small { @apply block text-[11px] text-portfolio-muted; }
+
+  /* ---------- Bottom: live clock, then a small arch motif rising from the bottom edge ---------- */
+  .side-bottom { @apply mt-auto grid gap-5 pt-6; }
+  .local-time { @apply m-0 flex items-center gap-2.5 text-xs font-medium text-portfolio-muted; }
+  .local-time-dot { @apply relative inline-flex h-2 w-2 shrink-0; }
+  .local-time-dot::before { content: ''; @apply absolute inset-0 rounded-full bg-portfolio-primary; }
+  .local-time-dot::after { content: ''; @apply absolute inset-0 animate-ping rounded-full bg-portfolio-primary opacity-60 motion-reduce:animate-none; }
+  .local-time-clock { @apply ml-auto tabular-nums text-portfolio-ink; }
+
+  .side-arches { @apply pointer-events-none relative -mb-8 h-28; }
+  .side-arches span { @apply absolute bottom-0 rounded-t-full border border-b-0 border-portfolio-border; }
+  .side-arches span:nth-child(1) { @apply left-0 h-28 w-28; }
+  .side-arches span:nth-child(2) { @apply left-4 h-24 w-20; }
+  .side-arches span:nth-child(3) { @apply left-8 h-20 w-12 border-portfolio-primary/60; }
+
+  /* ---------- Buttons ---------- */
   .theme-toggle { @apply flex w-full items-center justify-center gap-2 border border-portfolio-border bg-portfolio-surface px-3 py-2.5 font-heading text-[13px] font-medium text-portfolio-ink transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary hover:bg-portfolio-soft active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none; }
   .icon-button { @apply grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-portfolio-border bg-transparent text-portfolio-ink transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-portfolio-primary hover:bg-portfolio-soft hover:text-portfolio-primary active:translate-y-0 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none; }
   .icon-button-solid { @apply border-portfolio-ink bg-portfolio-ink text-portfolio-ice hover:bg-portfolio-ink hover:text-portfolio-ice hover:brightness-110; }
   .theme-toggle-icon { animation: theme-icon-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  @keyframes theme-icon-in {
-    from { opacity: 0; transform: rotate(-35deg) scale(0.7); }
-    to { opacity: 1; transform: rotate(0) scale(1); }
-  }
   @media (prefers-reduced-motion: reduce) { .theme-toggle-icon { animation: none; } }
+
   .sidebar a:focus-visible,.sidebar button:focus-visible { @apply outline outline-2 outline-offset-2 outline-portfolio-primary; }
-  @media(max-width:1050px) { .sidebar { @apply w-[260px] px-5; } }
+
+  /* ---------- Breakpoints ---------- */
+  @media(max-width:1050px) {
+    .sidebar { @apply w-[210px] px-3; }
+    .side-profile-header { @apply gap-1.5; }
+    .brand { @apply gap-2; }
+    .brand-name { @apply text-xs; }
+    .side-nav a { @apply text-[13px]; }
+  }
   @media(max-width:700px) { .sidebar { @apply hidden; } }
-  @media(max-height:740px) { .sidebar { @apply py-6; } .side-profile { @apply gap-3 pb-5; } .side-nav { @apply mb-4 mt-5; } .side-nav a { @apply py-2; } }
+  /* Short screens: tighter rows, and the arch motif steps aside so nothing needs scrolling */
+  @media(max-height:740px) {
+    .sidebar { @apply py-6; }
+    .side-profile { @apply gap-3 pb-5; }
+    .side-nav { @apply mb-4 mt-5; --item: 2.5rem; }
+    .side-nav a, .side-marker { @apply h-10; }
+    .side-arches { @apply hidden; }
+  }
+}
+
+@keyframes theme-icon-in {
+  from { opacity: 0; transform: rotate(-35deg) scale(0.7); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
 }

@@ -41,6 +41,11 @@
   /* Staggered columns: every second card sits lower, so the grid reads as a layout rather than a table */
   .project-card:nth-child(even) { @apply mt-14; }
 
+  @media (max-width: 1050px) {
+    .project-list { @apply grid-cols-1; }
+    .project-card:nth-child(even) { @apply mt-0; }
+  }
+
   /* ---------- Card ---------- */
   .project-card {
     @apply relative flex flex-col overflow-hidden rounded-2xl border border-portfolio-border bg-portfolio-surface/90 shadow-sm backdrop-blur-sm;

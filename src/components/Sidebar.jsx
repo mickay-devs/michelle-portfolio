@@ -1,4 +1,5 @@
-import { Award, BriefcaseBusiness, CodeXml, Download, House, UserRound } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Award, BriefcaseBusiness, CodeXml, House, UserRound } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import profileImage from '../image/michelle-bitalac.png'
 
@@ -23,18 +24,27 @@ export function Avatar({ size = 'md' }) {
   return <img src={profileImage} alt="Michelle Bitalac" className={`avatar${sizeClass}`} />
 }
 
-// Circular download button, shared with the mobile header.
-export function ResumeButton() {
+// Live local time in the Philippines, with a softly pulsing dot. Also used in the mobile menu.
+export function LocalTime() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const time = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'Asia/Manila',
+  }).format(now)
+
   return (
-    <a
-      className="icon-button icon-button-solid"
-      href={profile.resume}
-      download
-      aria-label="Download résumé"
-      title="Download résumé"
-    >
-      <Download size={18} aria-hidden="true" />
-    </a>
+    <p className="local-time">
+      <span className="local-time-dot" aria-hidden="true" />
+      <span>Philippines</span>
+      <span className="local-time-clock">{time}</span>
+    </p>
   )
 }
 
@@ -56,6 +66,8 @@ function Brand({ onNavigate }) {
 }
 
 export default function Sidebar({ active, onNavigate, isDark, onToggleTheme }) {
+  const activeIndex = navigationSections.findIndex(({ id }) => id === active)
+
   return (
     <aside className="sidebar">
       <div className="side-profile">
@@ -65,7 +77,9 @@ export default function Sidebar({ active, onNavigate, isDark, onToggleTheme }) {
         </div>
       </div>
 
-      <nav className="side-nav" aria-label="Main navigation">
+      {/* The highlight is one shared marker that glides to the current section (--i is its position). */}
+      <nav className="side-nav" style={{ '--i': Math.max(activeIndex, 0) }} aria-label="Main navigation">
+        <span className={`side-marker${activeIndex < 0 ? ' is-hidden' : ''}`} aria-hidden="true" />
         {navigationSections.map(({ id, label, icon: Icon }) => (
           <a
             key={id}
@@ -79,6 +93,15 @@ export default function Sidebar({ active, onNavigate, isDark, onToggleTheme }) {
           </a>
         ))}
       </nav>
+
+      <div className="side-bottom">
+        <LocalTime />
+        <div className="side-arches" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
     </aside>
   )
 }

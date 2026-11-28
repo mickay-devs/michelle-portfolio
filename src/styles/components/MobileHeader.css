@@ -2,7 +2,7 @@
   .mobile-header { @apply hidden; }
 
   @media (max-width: 1050px) {
-    .main-content { @apply ml-[260px]; }
+    .main-content { @apply ml-[210px]; }
   }
 
   @media (max-width: 700px) {
@@ -13,11 +13,19 @@
       @apply sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-portfolio-border bg-portfolio-ice px-5 text-portfolio-ink;
     }
     .mobile-header .brand { @apply flex min-w-0 items-center gap-3 rounded-sm; }
+    .mobile-header .avatar { @apply border-0 ring-2 ring-portfolio-primary/70 ring-offset-2 ring-offset-portfolio-ice; }
     .mobile-header .brand-text { @apply grid min-w-0; }
     .mobile-header .brand-name { @apply truncate text-sm; }
     .mobile-header .brand-role { @apply mt-0.5 truncate text-[11px]; }
     .mobile-actions { @apply flex shrink-0 items-center gap-2; }
     .mobile-header .icon-button { @apply h-11 w-11; }
+
+    /* Menu icon: the three lines turn into a cross, and back */
+    .menu-toggle { @apply relative; }
+    .menu-toggle svg { @apply absolute left-1/2 top-1/2 -ml-2.5 -mt-2.5 transition duration-300 motion-reduce:transition-none; }
+    .menu-toggle .icon-close { @apply rotate-90 scale-50 opacity-0; }
+    .menu-toggle[aria-expanded='true'] .icon-open { @apply -rotate-90 scale-50 opacity-0; }
+    .menu-toggle[aria-expanded='true'] .icon-close { @apply rotate-0 scale-100 opacity-100; }
 
     /* ---------- Dimmed page behind the open menu ---------- */
     .mobile-scrim { @apply fixed inset-x-0 bottom-0 top-16; background: rgb(0 0 0 / 0.35); }
@@ -28,19 +36,24 @@
       animation: mobile-menu-in 0.2s ease-out both;
     }
 
-    /* Links sit on a thin rail with a blue marker, like the desktop sidebar */
-    .mobile-links { @apply relative grid gap-0.5; }
+    /* Links sit on a thin rail; one marker glides to the current section */
+    .mobile-links { @apply relative grid; --item: 3.25rem; }
     .mobile-links::before { content: ''; @apply absolute inset-y-0 left-0 w-px bg-portfolio-border; }
+    .mobile-marker {
+      @apply pointer-events-none absolute left-0 top-0 h-[3.25rem] w-full rounded-r-lg bg-portfolio-soft transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none;
+      transform: translateY(calc(var(--i, 0) * var(--item)));
+    }
+    .mobile-marker::before { content: ''; @apply absolute inset-y-0 left-0 w-0.5 bg-portfolio-primary; }
+    .mobile-marker.is-hidden { @apply opacity-0; }
     .mobile-links a {
-      @apply relative flex items-center gap-3 py-3.5 pl-4 pr-2 font-heading text-[15px] font-medium text-portfolio-muted transition duration-200 hover:translate-x-1 hover:text-portfolio-ink motion-reduce:transform-none motion-reduce:transition-none;
+      @apply relative z-[1] flex h-[3.25rem] items-center gap-3 pl-4 pr-2 font-heading text-[15px] font-medium text-portfolio-muted transition duration-200 hover:translate-x-1 hover:text-portfolio-ink motion-reduce:transform-none motion-reduce:transition-none;
+      animation: mobile-link-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--n, 0) * 45ms + 60ms);
     }
     .mobile-links a.active { @apply font-semibold text-portfolio-ink; }
     .mobile-links a.active svg { @apply text-portfolio-primary; }
-    .mobile-links a.active::before { content: ''; @apply absolute inset-y-0 left-0 w-0.5 bg-portfolio-primary; }
 
-    /* ---------- Menu footer: résumé circle and social links ---------- */
-    .mobile-menu-footer { @apply mt-4 flex items-center gap-3 border-t border-portfolio-border pt-4; }
-    .mobile-socials { @apply ml-auto; }
+    .mobile-menu-footer { @apply mt-4 border-t border-portfolio-border pt-4; }
     .social-row { @apply flex gap-[18px]; }
 
     /* ---------- Keyboard focus ---------- */
@@ -50,7 +63,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .mobile-menu { animation: none; }
+      .mobile-menu, .mobile-links a { animation: none; }
     }
   }
 }
@@ -58,4 +71,10 @@
 @keyframes mobile-menu-in {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Links rise into place one after another (only the start is set, so hover movement still works afterwards) */
+@keyframes mobile-link-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; }
 }

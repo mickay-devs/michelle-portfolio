@@ -1,4 +1,4 @@
-import { profile } from '../data/portfolioData'
+import { ArrowUpRight, BriefcaseBusiness, UserRound } from 'lucide-react'
 
 // `--i` sets the order of the gentle entrance animation (see Home.css).
 const rise = (i) => ({ '--i': i })
@@ -37,8 +37,12 @@ export default function Home({ onNavigate }) {
         </p>
 
         <div className="home-actions home-rise" style={rise(2)}>
-          <a className="button button-dark" href="#about" onClick={() => onNavigate('about')}>About Me</a>
-          <a className="hero3-link" href="#projects" onClick={() => onNavigate('projects')}>See My Works</a>
+          <a className="button button-dark" href="#about" onClick={() => onNavigate('about')}>
+            <UserRound size={16} aria-hidden="true" />About Me
+          </a>
+          <a className="hero3-link" href="#projects" onClick={() => onNavigate('projects')}>
+            <BriefcaseBusiness size={16} aria-hidden="true" />See My Works<ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
-import { Building2, Code2, GraduationCap, MapPin, Sparkles } from 'lucide-react'
-import { profile } from '../data/portfolioData'
+import { ArrowDown, Building2, Code2, Download, GraduationCap, MapPin, Sparkles } from 'lucide-react'
 import aboutImage from '../image/michelle-about.png'
+import resumeFile from '../files/Bitalac-Resume.pdf'
 
 // Quick facts above the buttons, each with its own icon.
 const facts = [
@@ -34,8 +34,10 @@ export default function About() {
         <div className="hero3-copy">
           <h1 className="hero3-name hero3-rise" style={rise(0)}>
             <span className="hero3-hi">Hello! I am</span>
-            <span className="hero3-accent">Michelle</span>
-            <span className="hero3-accent">Bitalac</span>
+            <span className="hero3-name-line">
+              <span className="hero3-accent">Michelle</span>
+              <span className="hero3-accent">Bitalac</span>
+            </span>
           </h1>
 
           {/* Nickname pill: hover it and the letters hop one after another */}
@@ -70,10 +72,9 @@ export default function About() {
             ))}
           </ul>
 
-          {/* Same button pair as the Home page: filled button + plain text link */}
           <div className="hero3-actions hero3-rise" style={rise(4)}>
-            <a className="button button-dark" href="#footer">Get in Touch</a>
-            <a className="hero3-link" href={profile.resume} download>Download Resume</a>
+            <a className="button button-dark" href="#footer"><ArrowDown size={16} aria-hidden="true" />Get in Touch</a>
+            <a className="hero3-link" href={resumeFile} download="Bitalac-Resume.pdf"><Download size={16} aria-hidden="true" />Download Resume</a>
           </div>
         </div>
 
@@ -84,6 +85,7 @@ export default function About() {
           </div>
         </div>
       </div>
+
     </section>
   )
 }

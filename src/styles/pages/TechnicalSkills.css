@@ -1,0 +1,77 @@
+@layer components {
+  /* ---------- Section: positioned so the decoration can sit behind the content ---------- */
+  .skills-section { @apply relative isolate overflow-x-clip; }
+
+  /* ---------- Background decoration: same light touch as Projects, mirrored ---------- */
+  .skills-bg { @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden; }
+  .skills-bg > span { @apply absolute; }
+  .skills-dots {
+    @apply inset-0 text-portfolio-primary/20;
+    background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 75%, transparent);
+  }
+  .skills-glow { @apply rounded-full blur-3xl; }
+  .skills-glow-a { @apply -right-[8%] top-[2%] h-[340px] w-[340px] bg-portfolio-primary/10; }
+  .skills-glow-b { @apply -left-[10%] bottom-[4%] h-[340px] w-[340px] bg-portfolio-accent/10; }
+
+  /* ---------- Heading ---------- */
+  .skills-heading-row { @apply flex items-end justify-between gap-6; }
+  .skills-heading-row .section-heading { @apply flex-1; }
+
+  /* ---------- Groups: one open row per area, no boxes ----------
+     Each row reads left to right: icon and name, then the skills. Hairlines separate the rows;
+     hovering a row washes it with colour from the left and draws an accent bar down its edge. */
+  .skill-groups { @apply mt-10 flex flex-col border-t border-portfolio-border; }
+
+  .skill-group {
+    @apply relative isolate -mx-5 grid grid-cols-[minmax(0,16rem)_minmax(0,1fr)] items-start gap-x-5 border-b border-portfolio-border px-5 py-6;
+  }
+  /* Colour wash that fades out toward the right */
+  .skill-group::before {
+    content: '';
+    @apply absolute inset-0 -z-10 bg-gradient-to-r from-portfolio-primary/10 via-portfolio-primary/[0.04] to-transparent opacity-0 transition-opacity duration-300 motion-reduce:transition-none;
+  }
+  /* Accent bar that grows down the left edge */
+  .skill-group::after {
+    content: '';
+    @apply absolute bottom-6 left-0 top-6 w-[3px] origin-top scale-y-0 rounded-full bg-gradient-to-b from-portfolio-primary to-portfolio-accent transition-transform duration-500 motion-reduce:transition-none;
+  }
+  .skill-group:hover::before { @apply opacity-100; }
+  .skill-group:hover::after { @apply scale-y-100; }
+
+  .skill-group-head { @apply flex items-center gap-3; }
+  .skill-group-icon {
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-portfolio-primary/25 bg-portfolio-primary/10 text-portfolio-primary transition duration-300 motion-reduce:transition-none;
+  }
+  .skill-group:hover .skill-group-icon { @apply -rotate-6 border-portfolio-primary bg-portfolio-primary text-portfolio-on-primary motion-reduce:rotate-0; }
+  .skill-group h3 { @apply m-0 font-heading text-xl font-semibold leading-tight tracking-tight text-portfolio-ink; }
+  .skill-group-count { @apply m-0 mt-1 text-xs font-medium text-portfolio-muted; }
+
+  /* ---------- Skill pills ---------- */
+  .skill-tile-grid { @apply m-0 flex list-none flex-wrap gap-2 p-0 pt-1; }
+  .skill-tile {
+    @apply inline-flex cursor-default items-center gap-2 rounded-full border border-portfolio-border bg-portfolio-surface px-4 py-2 text-center transition duration-200 hover:z-10 hover:-translate-y-0.5 hover:border-portfolio-primary hover:bg-portfolio-soft focus-visible:z-10 focus-visible:-translate-y-0.5 focus-visible:border-portfolio-primary motion-reduce:transform-none motion-reduce:transition-none;
+  }
+  /* Small dot that lights up on hover */
+  .skill-tile::before {
+    content: '';
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-portfolio-primary/40 transition-colors duration-200 motion-reduce:transition-none;
+  }
+  .skill-tile:hover::before, .skill-tile:focus-visible::before { @apply bg-portfolio-primary; }
+  .skill-name, .skill-detail { @apply font-sans text-[13px] font-medium leading-tight text-portfolio-ink; }
+
+  /* ---------- Breakpoints ---------- */
+  @media (max-width: 1050px) {
+    .skill-group { @apply grid-cols-[13rem_minmax(0,1fr)] gap-x-4; }
+  }
+  /* Phones: stack the group heading and skill chips */
+  @media (max-width: 700px) {
+    .skills-heading-row { @apply items-center gap-3; }
+    .skill-group { @apply grid-cols-1 gap-y-3 py-5; }
+    .skill-tile-grid { @apply col-span-1 pt-0; }
+    .skill-group-icon { @apply h-11 w-11; }
+    .skill-tile { @apply px-3.5 py-1.5; }
+  }
+}

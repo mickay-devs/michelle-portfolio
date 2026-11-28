@@ -1,0 +1,163 @@
+@layer components {
+  /* ---------- Layout: text on the left, photo on the right ---------- */
+  .hero3 { @apply relative isolate flex min-h-screen flex-col justify-center overflow-x-clip pb-16 pt-[96px]; }
+  .hero3-grid { @apply grid grid-cols-[1.2fr_.8fr] items-center gap-x-16 gap-y-12; }
+
+  /* ---------- Text ---------- */
+  .hero3-name { @apply m-0 flex flex-col font-display font-extrabold uppercase leading-[.98] tracking-[-2px] text-portfolio-ink; }
+  .hero3-hi { @apply mb-3 text-[clamp(28px,3.2vw,40px)] font-semibold normal-case leading-tight tracking-[-1px]; }
+  .hero3-accent { @apply text-[clamp(52px,7.2vw,96px)] text-portfolio-primary; }
+  /* Compact nickname accent; the letters and sparkle animate gently on hover. */
+  .hero3-nick {
+    @apply m-0 mt-4 inline-flex cursor-default items-center gap-1.5 border-l-2 border-portfolio-primary/40 pl-3 font-heading text-sm font-medium leading-none text-portfolio-muted transition-colors duration-300 hover:text-portfolio-primary motion-reduce:transition-none;
+  }
+  .hero3-nick strong { @apply inline-flex text-lg font-bold tracking-tight text-portfolio-primary; }
+  .hero3-nick strong span { @apply inline-block; }
+  .hero3-nick-spark { @apply h-4 w-4 shrink-0 text-portfolio-primary transition-transform duration-500 motion-reduce:transition-none; }
+  .hero3-nick:hover .hero3-nick-spark { @apply rotate-180 scale-125; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero3-nick:hover { animation: hero3-wiggle 0.6s ease-in-out; }
+    .hero3-nick:hover strong span { animation: hero3-hop 0.5s ease-in-out both; animation-delay: calc(var(--i, 0) * 60ms); }
+  }
+
+  .hero3-intro { @apply m-0 mt-7 max-w-[50ch] text-base leading-[1.75] text-portfolio-muted; }
+  .hero3-nick-wrap + .hero3-intro { @apply mt-7; }
+  .hero3-actions { @apply mt-8 flex flex-wrap items-center gap-x-7 gap-y-4; }
+
+  /* Secondary call to action beside the filled button */
+  .hero3-link {
+    @apply inline-flex items-center justify-center rounded-full border border-portfolio-border bg-portfolio-surface px-6 py-3.5 font-heading text-sm font-semibold text-portfolio-ink transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary hover:bg-portfolio-primary/5 hover:text-portfolio-primary hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-portfolio-primary motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  /* ---------- Quick facts: icon tile + label over value ---------- */
+  .hero3-facts {
+    @apply m-0 mt-9 grid max-w-[540px] list-none grid-cols-2 gap-x-8 gap-y-6 border-y border-portfolio-border p-0 py-7;
+  }
+  .hero3-facts li { @apply flex min-w-0 items-center gap-4; }
+  .hero3-fact-icon {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-portfolio-primary/25 bg-portfolio-primary/10 text-portfolio-primary;
+  }
+  .hero3-fact-label { @apply block text-xs font-medium text-portfolio-muted; }
+  .hero3-fact-value { @apply mt-1 block font-heading text-sm font-semibold leading-snug text-portfolio-ink; }
+
+  /* ---------- Photo: rounded rectangle with an offset block behind it ---------- */
+  .hero3-photo { @apply relative w-full max-w-[380px] justify-self-center; }
+  .hero3-photo::before {
+    content: '';
+    @apply absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-portfolio-primary/20 transition-transform duration-500 motion-reduce:transition-none;
+  }
+  /* The offset block slides out a little further when the photo is hovered */
+  .hero3-photo:hover::before { @apply translate-x-5 translate-y-5; }
+  .hero3-photo-frame {
+    @apply relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-portfolio-border bg-portfolio-soft;
+  }
+  .hero3-photo-frame img { @apply h-full w-full object-cover object-top; }
+
+  /* Dot grid peeking out from behind the photo's top-left corner */
+  .hero3-photo-dots {
+    @apply absolute -left-8 -top-8 -z-[1] h-28 w-28 text-portfolio-primary/50;
+    background-image: radial-gradient(currentColor 1.5px, transparent 1.6px);
+    background-size: 14px 14px;
+  }
+
+  /* ---------- Background decoration (sits behind everything) ---------- */
+  .hero3-bg { @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden; }
+  .hero3-bg > span { @apply absolute; }
+
+  /* Faint grid that fades out toward the edges, centred on the photo side */
+  .hero3-lines {
+    @apply inset-0 text-portfolio-primary/10;
+    background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 65% 60% at 72% 45%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(ellipse 65% 60% at 72% 45%, #000 15%, transparent 75%);
+  }
+
+  /* Soft colour glows */
+  .hero3-glow { @apply rounded-full blur-3xl; }
+  .hero3-glow-a { @apply -right-[8%] top-[8%] h-[460px] w-[460px] bg-portfolio-primary/20; }
+  .hero3-glow-b { @apply -left-[10%] bottom-[-8%] h-[340px] w-[340px] bg-portfolio-primary/10; }
+
+  /* Orbit rings around the photo */
+  .hero3-orbit { @apply top-1/2 aspect-square -translate-y-1/2 rounded-full border; }
+  .hero3-orbit-solid { @apply right-[2%] w-[min(620px,46vw)] border-portfolio-primary/20; }
+  .hero3-orbit-dashed { @apply right-[-4%] w-[min(760px,56vw)] border-dashed border-portfolio-primary/15; }
+
+  /* Small shapes */
+  .hero3-square {
+    --r: 12deg; /* the float animation reads this, so the tilt survives while it moves */
+    transform: rotate(var(--r));
+    @apply bottom-[12%] left-[44%] h-10 w-10 rounded-md border border-portfolio-primary/40;
+  }
+  .hero3-plus { @apply h-4 w-4 text-portfolio-primary/60; }
+  .hero3-plus::before, .hero3-plus::after { content: ''; @apply absolute bg-current; }
+  .hero3-plus::before { @apply left-0 top-1/2 h-0.5 w-full -translate-y-1/2; }
+  .hero3-plus::after { @apply left-1/2 top-0 h-full w-0.5 -translate-x-1/2; }
+  .hero3-plus-a { @apply left-[48%] top-[16%]; }
+  .hero3-plus-b { @apply bottom-[22%] right-[6%]; }
+  .hero3-dot { @apply h-2 w-2 rounded-full bg-portfolio-primary/50; }
+  .hero3-dot-a { @apply right-[10%] top-[14%]; }
+  .hero3-dot-b { @apply bottom-[10%] left-[8%]; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero3-orbit-dashed { animation: hero3-spin 90s linear infinite; }
+    .hero3-square { animation: hero3-float 7s ease-in-out infinite; }
+    .hero3-plus-a { animation: hero3-float 6s ease-in-out infinite -2s; }
+    .hero3-plus-b { animation: hero3-float 8s ease-in-out infinite -4s; }
+  }
+
+  /* ---------- Gentle entrance ---------- */
+  .hero3-rise {
+    animation: hero3-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero3-rise { animation: none; }
+  }
+
+  /* ---------- Breakpoints ---------- */
+  @media (max-width: 1050px) {
+    .hero3-grid { @apply grid-cols-[1.1fr_.9fr] gap-x-10 gap-y-10; }
+    .hero3-photo { @apply max-w-[320px]; }
+  }
+  @media (max-width: 700px) {
+    .hero3 { @apply min-h-0 pb-14 pt-10; }
+    .hero3-grid { @apply grid-cols-1 gap-10; }
+    /* Photo first on phones */
+    .hero3-photo { @apply order-first max-w-[240px] justify-self-start; }
+    .hero3-accent { @apply text-[48px] tracking-[-1.5px]; }
+    .hero3-intro { @apply mt-6; }
+    .hero3-facts { @apply mt-8 grid-cols-1 gap-5 py-6; }
+    .hero3-orbit-solid { @apply right-[-30%] w-[420px]; }
+    .hero3-orbit-dashed, .hero3-square, .hero3-plus-a { @apply hidden; }
+    .hero3-glow-a { @apply h-[300px] w-[300px]; }
+  }
+  @media (max-width: 360px) {
+    .hero3-accent { @apply text-[40px]; }
+  }
+}
+
+@keyframes hero3-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero3-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+}
+@keyframes hero3-spin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+@keyframes hero3-wiggle {
+  0%, 100% { transform: scale(1.05) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(-3deg); }
+  50% { transform: scale(1.05) rotate(3deg); }
+  75% { transform: scale(1.05) rotate(-2deg); }
+}
+@keyframes hero3-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-8px) scale(1.2); }
+  70% { transform: translateY(1px) scale(1); }
+}

@@ -1,0 +1,124 @@
+@layer components {
+  .home-page {
+    --pink: rgb(var(--color-primary));
+    --pink-rgb: var(--color-primary);
+    @apply relative isolate flex min-h-screen items-center justify-center overflow-hidden py-16 text-center;
+    background-color: rgb(var(--color-page));
+    color: rgb(var(--color-text));
+  }
+
+  /* ---------- Centered content ---------- */
+  .home-center { @apply relative z-10 mx-auto flex w-full max-w-[860px] flex-col items-center; }
+
+  /* Three words, one per line, sized so the whole hero fits the screen height */
+  .home-title {
+    @apply m-0 flex flex-col font-heading font-extrabold leading-[1.02] tracking-[-0.04em] text-portfolio-ink;
+    font-size: clamp(48px, min(11vw, 17vh), 132px);
+  }
+  .home-title-accent { color: var(--pink); }
+
+  .home-sub { @apply m-0 mt-8 max-w-[34ch] text-[clamp(18px,2.2vw,24px)] leading-snug text-portfolio-muted; }
+
+  /* Same buttons as the About page ("button button-dark" + "hero3-link"), same 32px / 24px spacing */
+  .home-actions { @apply mt-8 flex flex-wrap items-center justify-center gap-6; }
+
+  /* ---------- Background decoration (behind everything) ---------- */
+  .home-bg { @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden; }
+  .home-bg > span { @apply absolute; }
+
+  /* Faint grid, fading out from the centre */
+  .home-lines {
+    @apply inset-0;
+    background-image:
+      linear-gradient(rgb(var(--pink-rgb) / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--pink-rgb) / 0.09) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 10%, transparent 75%);
+  }
+
+  /* Soft colour glows: pink at the heart, a cool violet for contrast */
+  .home-glow { @apply rounded-full blur-3xl; }
+  .home-glow-a { @apply left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2; background: rgb(var(--pink-rgb) / 0.16); }
+  .home-glow-b { @apply -left-[8%] -top-[10%] h-[380px] w-[380px]; background: rgb(120 100 255 / 0.12); }
+  .home-glow-c { @apply -bottom-[12%] -right-[8%] h-[360px] w-[360px]; background: rgb(var(--pink-rgb) / 0.1); }
+
+  /* Concentric rings around the headline */
+  .home-ring { @apply left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border; }
+  .home-ring-1 { width: min(520px, 90vw); border-color: rgb(var(--pink-rgb) / 0.2); }
+  .home-ring-2 { width: min(820px, 135vw); border-style: dashed; border-color: rgb(var(--pink-rgb) / 0.14); }
+  .home-ring-3 { width: min(1120px, 180vw); border-color: rgb(var(--color-border) / 0.55); }
+
+  /* Floating glyphs: ? for curiosity, ✦ for creativity, { } and </> for code */
+  .home-glyph {
+    --r: 0deg;
+    transform: rotate(var(--r));
+    @apply grid h-11 min-w-11 place-items-center rounded-lg border px-3 font-mono text-sm font-semibold;
+    color: var(--pink);
+    border-color: rgb(var(--pink-rgb) / 0.35);
+    background: rgb(var(--color-surface) / 0.72);
+  }
+  .home-glyph-1 { --r: -8deg; @apply left-[11%] top-[24%]; }
+  .home-glyph-2 { --r: 10deg; @apply right-[13%] top-[18%]; }
+  .home-glyph-3 { --r: 6deg; @apply bottom-[24%] left-[9%]; }
+  .home-glyph-4 { --r: -6deg; @apply bottom-[20%] right-[10%]; }
+
+  /* Plus signs and dots */
+  .home-plus { @apply h-4 w-4; color: rgb(var(--pink-rgb) / 0.6); }
+  .home-plus::before, .home-plus::after { content: ''; @apply absolute bg-current; }
+  .home-plus::before { @apply left-0 top-1/2 h-0.5 w-full -translate-y-1/2; }
+  .home-plus::after { @apply left-1/2 top-0 h-full w-0.5 -translate-x-1/2; }
+  .home-plus-a { @apply left-[30%] top-[12%]; }
+  .home-plus-b { @apply bottom-[14%] right-[32%]; }
+  .home-dot { @apply h-2 w-2 rounded-full; background: rgb(var(--pink-rgb) / 0.5); }
+  .home-dot-a { @apply right-[24%] top-[30%]; }
+  .home-dot-b { @apply bottom-[30%] left-[24%]; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-ring-2 { animation: home-spin 120s linear infinite; }
+    .home-glyph-1 { animation: home-float 7s ease-in-out infinite; }
+    .home-glyph-2 { animation: home-float 8s ease-in-out infinite -2s; }
+    .home-glyph-3 { animation: home-float 9s ease-in-out infinite -4s; }
+    .home-glyph-4 { animation: home-float 7.5s ease-in-out infinite -1s; }
+    .home-plus-a { animation: home-float 6s ease-in-out infinite -3s; }
+    .home-plus-b { animation: home-float 8s ease-in-out infinite -5s; }
+  }
+
+  /* ---------- Gentle entrance ---------- */
+  .home-rise {
+    animation: home-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-rise { animation: none; }
+  }
+
+  /* ---------- Breakpoints ---------- */
+  @media (max-width: 1050px) {
+    .home-glyph-1 { @apply left-[5%]; }
+    .home-glyph-2 { @apply right-[6%]; }
+    .home-glyph-3 { @apply left-[4%]; }
+    .home-glyph-4 { @apply right-[5%]; }
+  }
+  @media (max-width: 700px) {
+    .home-page { @apply min-h-[calc(100svh-64px)] px-[22px] py-12; }
+    .home-title { font-size: clamp(48px, 16vw, 84px); }
+    .home-glyph-3, .home-glyph-4, .home-plus-a, .home-ring-3 { @apply hidden; }
+    .home-glyph { @apply h-9 min-w-9 text-xs; }
+    .home-glyph-1 { @apply left-[6%] top-[9%]; }
+    .home-glyph-2 { @apply right-[6%] top-[12%]; }
+  }
+}
+
+@keyframes home-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes home-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-9px) rotate(var(--r, 0deg)); }
+}
+@keyframes home-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}

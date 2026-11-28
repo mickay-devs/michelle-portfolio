@@ -1,0 +1,46 @@
+import { profile } from '../data/portfolioData'
+
+// `--i` sets the order of the gentle entrance animation (see Home.css).
+const rise = (i) => ({ '--i': i })
+
+export default function Home({ onNavigate }) {
+  return (
+    <section id="home" className="home-page section-wrap">
+      {/* Background decoration only: grid, glows, orbit rings and floating glyphs */}
+      <div className="home-bg" aria-hidden="true">
+        <span className="home-lines" />
+        <span className="home-glow home-glow-a" />
+        <span className="home-glow home-glow-b" />
+        <span className="home-glow home-glow-c" />
+        <span className="home-ring home-ring-1" />
+        <span className="home-ring home-ring-2" />
+        <span className="home-ring home-ring-3" />
+        <span className="home-glyph home-glyph-1">?</span>
+        <span className="home-glyph home-glyph-2">✦</span>
+        <span className="home-glyph home-glyph-3">{'{ }'}</span>
+        <span className="home-glyph home-glyph-4">{'</>'}</span>
+        <span className="home-plus home-plus-a" />
+        <span className="home-plus home-plus-b" />
+        <span className="home-dot home-dot-a" />
+        <span className="home-dot home-dot-b" />
+      </div>
+
+      <div className="home-center">
+        <h1 className="home-title home-rise" style={rise(0)}>
+          <span>curiosity.</span>
+          <span className="home-title-accent">creativity.</span>
+          <span>code.</span>
+        </h1>
+
+        <p className="home-sub home-rise" style={rise(1)}>
+          Where questions turn into projects, and projects turn into solutions.
+        </p>
+
+        <div className="home-actions home-rise" style={rise(2)}>
+          <a className="button button-dark" href="#about" onClick={() => onNavigate('about')}>About Me</a>
+          <a className="hero3-link" href="#projects" onClick={() => onNavigate('projects')}>See My Works</a>
+        </div>
+      </div>
+    </section>
+  )
+}

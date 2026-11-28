@@ -1,0 +1,15 @@
+@import './styles/base.css';
+@import './styles/components/Sidebar.css';
+@import './styles/components/MobileHeader.css';
+@import './styles/components/SocialLinks.css';
+@import './styles/components/SectionHeading.css';
+@import './styles/components/Footer.css';
+@import './styles/pages/Home.css';
+@import './styles/pages/About.css';
+@import './styles/pages/TechnicalSkills.css';
+@import './styles/pages/Projects.css';
+@import './styles/pages/Credentials.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

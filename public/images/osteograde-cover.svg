@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">OsteoGrade project cover</title>
+  <desc id="desc">An editorial illustration of a knee X-ray study for the OsteoGrade project.</desc>
+  <rect width="1200" height="750" fill="#ededed"/>
+  <path d="M0 0h1200v750H0z" fill="url(#fade)"/>
+  <g fill="none" stroke="#c5c5c5" stroke-width="1" opacity=".55">
+    <path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200"/>
+    <path d="M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/>
+  </g>
+  <g fill="#d7d7d7" stroke="#fff" stroke-width="8" opacity=".9">
+    <path d="M476 85c-5 86 2 155 31 214 16 32 34 59 43 89 7 23 7 46-4 66-16 30-47 44-74 62-31 22-52 52-60 90-10 49 2 98 24 141 16 31 37 59 62 84l60-26c-27-39-48-77-52-119-4-33 6-59 26-77 19-17 43-29 61-49 29-31 39-72 31-113-6-34-22-64-43-94-28-40-50-77-61-124-12-51-13-104-8-156z"/>
+    <path d="M731 85c5 86-2 155-31 214-16 32-34 59-43 89-7 23-7 46 4 66 16 30 47 44 74 62 31 22 52 52 60 90 10 49-2 98-24 141-16 31-37 59-62 84l-60-26c27-39 48-77 52-119 4-33-6-59-26-77-19-17-43-29-61-49-29-31-39-72-31-113 6-34 22-64 43-94 28-40 50-77 61-124 12-51 13-104 8-156z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".75">
+    <path d="M505 429c42-22 148-22 190 0"/>
+    <path d="M496 455c50-25 158-25 208 0"/>
+    <path d="M520 480c39-18 121-18 160 0"/>
+  </g>
+  <g fill="#202020" font-family="Arial,sans-serif">
+    <text x="70" y="90" font-size="22" letter-spacing="6">OSTEOGRADE / PROJECT STUDY</text>
+    <text x="70" y="680" font-size="16" letter-spacing="4" opacity=".65">KNEE IMAGE ANALYSIS · DEEP LEARNING</text>
+  </g>
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#aaa" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>

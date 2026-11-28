@@ -1,0 +1,283 @@
+@layer components {
+  /* ---------- Section: positioned so the decoration can sit behind the content ---------- */
+  .project-section { @apply relative isolate overflow-x-clip; }
+
+  /* ---------- Background decoration: kept deliberately light ---------- */
+  .project-bg { @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden; }
+  .project-bg > span { @apply absolute; }
+
+  /* Faint dot matrix that fades out at the top and bottom */
+  .project-dots {
+    @apply inset-0 text-portfolio-primary/20;
+    background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 75%, transparent);
+  }
+
+  /* Two soft glows, both taken from the palette */
+  .project-glow { @apply rounded-full blur-3xl; }
+  .project-glow-a { @apply -left-[8%] top-[2%] h-[340px] w-[340px] bg-portfolio-primary/10; }
+  .project-glow-b { @apply -right-[10%] bottom-[4%] h-[340px] w-[340px] bg-portfolio-accent/10; }
+
+  /* ---------- Heading row + pagination ---------- */
+  .project-heading-row { @apply flex items-end justify-between gap-6; }
+  .project-heading-row .section-heading { @apply flex-1; }
+  .project-pagination {
+    @apply flex shrink-0 items-center gap-2 font-heading text-sm font-medium text-portfolio-muted;
+  }
+  .project-pagination span { @apply mr-2 tabular-nums; }
+  .project-pagination button {
+    @apply grid h-10 w-10 place-items-center rounded-full border border-portfolio-border bg-portfolio-surface text-portfolio-ink transition duration-200 hover:-translate-y-0.5 hover:border-portfolio-primary hover:text-portfolio-primary hover:shadow-md active:translate-y-0 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:border-portfolio-border disabled:hover:text-portfolio-ink disabled:hover:shadow-none motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  /* ---------- Grid ---------- */
+  /* Two columns on desktop so a page of four is a tidy 2 x 2; one column on phones. */
+  .project-list {
+    @apply mt-12 grid grid-cols-2 items-start gap-8;
+    animation: project-page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) { .project-list { animation: none; } }
+  /* Staggered columns: every second card sits lower, so the grid reads as a layout rather than a table */
+  .project-card:nth-child(even) { @apply mt-14; }
+
+  /* ---------- Card ---------- */
+  .project-card {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-portfolio-border bg-portfolio-surface/90 shadow-sm backdrop-blur-sm;
+  }
+  .project-card-interactive {
+    @apply transition duration-300 hover:-translate-y-1.5 hover:border-portfolio-primary/60 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none;
+  }
+  /* Accent line that draws across the top edge on hover or focus */
+  .project-card-interactive::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 z-[3] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-portfolio-primary to-portfolio-accent transition-transform duration-500 motion-reduce:transition-none;
+  }
+  .project-card-interactive:hover::before,
+  .project-card-interactive:has(.project-open:focus-visible)::before { @apply scale-x-100; }
+  .project-card-interactive:has(.project-open:focus-visible) { @apply border-portfolio-primary; }
+  .project-card-empty { @apply border-dashed bg-transparent shadow-none backdrop-blur-none; }
+  .project-card-empty h3 { @apply text-portfolio-muted; }
+  .project-card-empty .project-body { @apply justify-center; }
+
+  /* Index number on the cover: 01, 02, ... */
+  .project-index {
+    @apply absolute left-4 top-4 z-[2] rounded-full border border-portfolio-border bg-portfolio-surface/90 px-3 py-1.5 font-heading text-xs font-semibold tabular-nums leading-none text-portfolio-ink shadow-sm;
+  }
+
+  /* Cover: picture, or a soft gradient with the project icon when there isn't one */
+  .project-visual {
+    @apply relative isolate grid aspect-[16/10] place-items-center overflow-hidden border-b border-portfolio-border bg-gradient-to-br from-portfolio-primary/15 via-portfolio-soft to-portfolio-accent/15 text-portfolio-primary;
+  }
+  .project-visual > img { @apply absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 motion-reduce:transition-none; }
+  .project-card-interactive:hover .project-visual > img { @apply scale-105; }
+  /* Gentle shade along the bottom of a real photo so it blends into the card */
+  .project-visual:has(> img)::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent;
+  }
+
+  /* Placeholder art: icon inside a disc with two rings around it */
+  .project-art {
+    @apply relative grid h-24 w-24 place-items-center rounded-full border border-portfolio-primary/30 bg-portfolio-surface/70 text-portfolio-primary shadow-sm;
+  }
+  .project-art::before, .project-art::after { content: ''; @apply pointer-events-none absolute rounded-full border; }
+  .project-art::before { @apply -inset-5 border-portfolio-primary/20; }
+  .project-art::after { @apply -inset-10 border-dashed border-portfolio-primary/15; }
+
+  /* Logo mark: project icon above the project's initials */
+  .project-logo {
+    @apply flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-2xl border border-portfolio-border bg-portfolio-surface font-heading text-[11px] font-semibold text-portfolio-ink shadow-sm;
+  }
+  .project-logo svg { @apply text-portfolio-primary; }
+  .project-logo-image img { @apply h-full w-full object-cover; }
+
+  /* ---------- Category pills: one pill per category ---------- */
+  .project-kinds { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
+  .project-kinds li {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-portfolio-primary/40 bg-portfolio-primary/5 px-3 py-1.5 font-heading text-xs font-semibold leading-none text-portfolio-primary;
+  }
+
+  /* ---------- Hover / focus ----------
+     :is(:hover, :has(...:focus-visible)) means "hovered, or reached by keyboard", so every effect below
+     works for both. Touch screens never hover, so there a tap opens the modal and the cover stays clear. */
+
+  /* Frosted panel rising from the bottom of the cover; the top of the picture stays visible */
+  .project-hover-description {
+    @apply pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end gap-3.5 bg-gradient-to-t from-portfolio-surface via-portfolio-surface/90 to-portfolio-surface/20 p-7 opacity-0 backdrop-blur-[3px] transition-opacity duration-300 motion-reduce:transition-none;
+  }
+  .project-hover-description p { @apply m-0 line-clamp-3 max-w-[42ch] text-base leading-[1.65] text-portfolio-ink; }
+
+  /* Pills and text slide up one after another */
+  .project-hover-description > * {
+    @apply translate-y-3 opacity-0 transition duration-300 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none;
+  }
+  .project-hover-description > :nth-child(2) { @apply delay-75; }
+  .project-card-interactive:is(:hover, :has(.project-open:focus-visible)) .project-hover-description,
+  .project-card-interactive:is(:hover, :has(.project-open:focus-visible)) .project-hover-description > * { @apply translate-y-0 opacity-100; }
+  @media (hover: none) { .project-hover-description { @apply hidden; } }
+
+  /* Soft spotlight that follows the pointer across the card (--mx / --my are set in Projects.jsx) */
+  .project-card-interactive::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 text-portfolio-primary/15 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), currentColor, transparent 65%);
+  }
+  .project-card-interactive:hover::after { @apply opacity-100; }
+
+  /* Small touches on the rest of the card */
+  .project-index { @apply transition-colors duration-300 motion-reduce:transition-none; }
+  .project-card-interactive:is(:hover, :has(.project-open:focus-visible)) .project-index {
+    @apply border-portfolio-primary bg-portfolio-primary text-portfolio-on-primary;
+  }
+  .project-card-interactive .project-logo { @apply transition duration-300 motion-reduce:transition-none; }
+  .project-card-interactive:is(:hover, :has(.project-open:focus-visible)) .project-logo {
+    @apply -rotate-6 border-portfolio-primary motion-reduce:rotate-0;
+  }
+  .project-card h3 { @apply transition-colors duration-300 motion-reduce:transition-none; }
+  .project-card-interactive:is(:hover, :has(.project-open:focus-visible)) h3 { @apply text-portfolio-primary; }
+  .project-art { @apply transition-transform duration-500 motion-reduce:transition-none; }
+  .project-card-interactive:is(:hover, :has(.project-open:focus-visible)) .project-art { @apply scale-110; }
+
+  /* ---------- Card footer: logo, name, year and status, arrow ---------- */
+  .project-body { @apply flex items-center gap-5 px-7 py-6; }
+  .project-title-block { @apply min-w-0 flex-1; }
+  .project-card h3 { @apply m-0 font-heading text-2xl font-semibold leading-tight tracking-tight text-portfolio-ink sm:text-[28px]; }
+  .project-meta { @apply m-0 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-portfolio-muted; }
+  .project-meta span { @apply inline-flex items-center gap-1.5; }
+  .project-meta svg { @apply shrink-0 text-portfolio-primary; }
+
+  /* Arrow in a circle: fills in when the card is hovered or focused */
+  .project-arrow {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-full border border-portfolio-border text-portfolio-ink transition duration-300 motion-reduce:transition-none;
+  }
+  .project-card-interactive:hover .project-arrow,
+  .project-card-interactive:has(.project-open:focus-visible) .project-arrow {
+    @apply rotate-12 border-portfolio-primary bg-portfolio-primary text-portfolio-on-primary;
+  }
+
+  /* The title button is the card's single click target */
+  .project-open {
+    @apply m-0 cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-[length:inherit] font-[number:inherit] leading-[inherit] text-inherit;
+  }
+  .project-open::after { content: ''; @apply absolute inset-0 z-[2]; }
+  .project-open:focus-visible { @apply outline-none; }
+  .project-card-interactive:has(.project-open:focus-visible) {
+    @apply outline outline-2 outline-offset-4 outline-portfolio-primary;
+  }
+
+  /* ---------- Technology chips ---------- */
+  .project-tech { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
+  .project-tech li {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-portfolio-border bg-portfolio-surface px-3 py-1.5 text-xs font-medium leading-tight text-portfolio-ink;
+  }
+
+  /* ---------- Modal ---------- */
+  .project-modal-backdrop {
+    @apply fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[0.65] p-4 backdrop-blur-md;
+    animation: project-fade 0.2s ease-out both;
+  }
+  .project-modal {
+    @apply relative my-auto max-h-[min(92vh,920px)] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-portfolio-border bg-portfolio-surface text-portfolio-ink shadow-2xl;
+    animation: project-modal-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    scrollbar-width: none;
+  }
+  .project-modal::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .project-modal-backdrop, .project-modal { animation: none; }
+  }
+  .project-modal-close {
+    @apply absolute right-4 top-4 z-[4] grid h-10 w-10 place-items-center rounded-full border border-portfolio-border bg-portfolio-surface/90 text-portfolio-ink shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-portfolio-soft hover:shadow-md active:translate-y-0 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-primary motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  /* Cover: fades into the modal body so the logo can overlap its lower edge */
+  .project-modal-cover {
+    @apply relative isolate grid aspect-[16/6] place-items-center overflow-hidden bg-gradient-to-br from-portfolio-primary/15 via-portfolio-soft to-portfolio-accent/15 text-portfolio-primary;
+  }
+  .project-modal-cover > img { @apply absolute inset-0 h-full w-full object-cover object-center; }
+  .project-modal-cover::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-portfolio-surface to-transparent;
+  }
+  .project-modal-cover .project-art { @apply h-28 w-28; }
+
+  .project-modal-content { @apply px-6 pb-8 sm:px-10 sm:pb-10; }
+
+  /* Header: logo overlapping the cover, then title, brand name and pills */
+  .project-modal-header { @apply relative z-[1] flex flex-col items-start gap-2; }
+  .project-modal-header .project-logo { @apply -mt-10 mb-2 h-20 w-20 rounded-3xl border-2 text-xs shadow-lg sm:-mt-12; }
+  .project-modal-header .project-logo svg { @apply h-6 w-6; }
+  .project-modal h2 { @apply m-0 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-portfolio-ink sm:text-5xl; }
+  .project-brandline { @apply m-0 text-sm font-medium text-portfolio-muted; }
+  .project-modal-header .project-kinds { @apply mt-2; }
+
+  /* Lead line: the full formal title, set as a pull-quote */
+  .project-modal-lead {
+    @apply m-0 mt-7 max-w-[62ch] border-l-[3px] border-portfolio-primary pl-5 font-heading text-lg font-medium leading-snug text-portfolio-ink;
+  }
+
+  /* Two columns: the story on the left, the facts on the right */
+  .project-modal-grid { @apply mt-9 grid items-start gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]; }
+  .project-modal-grid-single { @apply md:grid-cols-1; }
+  .project-modal-main { @apply grid gap-9; }
+
+  /* Section labels: icon tile, label, hairline */
+  .project-modal h3 { @apply m-0 mb-4 flex items-center gap-3 font-heading text-sm font-semibold text-portfolio-ink; }
+  .project-modal h3::after { content: ''; @apply h-px flex-1 bg-portfolio-border; }
+  .project-h-icon {
+    @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-portfolio-primary/10 text-portfolio-primary;
+  }
+
+  .project-modal-description { @apply m-0 max-w-[62ch] text-base leading-[1.8] text-portfolio-muted; }
+
+  /* Contributions: checklist */
+  .project-checks { @apply m-0 grid list-none gap-3 p-0; }
+  .project-checks li { @apply flex items-start gap-3 text-[15px] leading-snug text-portfolio-ink; }
+  .project-check-icon {
+    @apply mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-portfolio-primary/10 text-portfolio-primary;
+  }
+
+  /* Side panel: details, technology, repository */
+  .project-modal-aside {
+    @apply grid gap-7 rounded-2xl border border-portfolio-border bg-portfolio-soft p-6 md:sticky md:top-6;
+  }
+  .project-modal-aside h3::after { @apply bg-portfolio-border; }
+
+  .project-modal-facts { @apply m-0 grid gap-0; }
+  .project-modal-facts > div { @apply border-b border-portfolio-border py-3 first:pt-0 last:border-b-0 last:pb-0; }
+  .project-modal-facts dt { @apply mb-1 flex items-center gap-1.5 font-heading text-xs font-medium text-portfolio-muted; }
+  .project-modal-facts dt svg { @apply shrink-0 text-portfolio-primary; }
+  .project-modal-facts dd { @apply m-0 text-sm font-medium leading-snug text-portfolio-ink; }
+
+  .project-repository {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-xl bg-portfolio-primary px-5 py-3 font-heading text-sm font-semibold text-portfolio-on-primary transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-primary motion-reduce:transition-none;
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 700px) {
+    .project-list { @apply mt-8 grid-cols-1 gap-5; }
+    .project-heading-row { @apply items-center gap-3; }
+    .project-pagination { @apply gap-1; }
+    .project-pagination span { @apply sr-only; }
+    .project-pagination button { @apply h-9 w-9; }
+    .project-glow-a { @apply h-[260px] w-[260px]; }
+    .project-card:nth-child(even) { @apply mt-0; }
+    .project-body { @apply gap-4 px-5 py-5; }
+    .project-modal-cover { @apply aspect-[16/9]; }
+    .project-modal-grid { @apply mt-7 gap-8; }
+    .project-modal-aside { @apply static; }
+  }
+}
+
+@keyframes project-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes project-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes project-modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

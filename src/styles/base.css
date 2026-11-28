@@ -1,0 +1,72 @@
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Warm paper, crisp surfaces, and a deeper rose accent */
+    --color-page: 249 246 252;       /* #F9F6FC, subtle lavender */
+    --color-surface: 255 255 255;    /* #FFFFFF */
+    --color-text: 35 28 32;          /* #231C20 */
+    --color-muted: 101 89 96;        /* #655960 */
+    --color-border: 229 218 224;     /* #E5DAE0 */
+    --color-soft: 246 239 242;       /* #F6EFF2 */
+    --color-primary: 190 36 93;      /* #BE245D */
+    --color-accent: 162 24 72;       /* #A21848 */
+    --color-on-primary: 255 255 255; /* #FFFFFF */
+    --font-display:'Outfit',sans-serif; --font-heading:'Outfit',sans-serif; --font-body:'Geist',sans-serif;
+    @apply scroll-smooth bg-portfolio-cloud font-sans text-portfolio-ink antialiased;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-page: 21 18 26;          /* #15121A, subtle purple-black */
+    --color-surface: 29 24 28;       /* #1D181C */
+    --color-text: 247 240 244;       /* #F7F0F4 */
+    --color-muted: 185 173 181;      /* #B9ADB5 */
+    --color-border: 72 60 68;        /* #483C44 */
+    --color-soft: 39 32 37;          /* #272025 */
+    --color-primary: 244 126 166;    /* #F47EA6 */
+    --color-accent: 255 163 192;     /* #FFA3C0 */
+    --color-on-primary: 30 16 22;    /* #1E1016 */
+  }
+  * { @apply box-border; }
+  body { @apply m-0 min-w-[320px]; }
+  a { @apply text-inherit no-underline; }
+  button { @apply font-sans; }
+  h1,h2 { @apply font-display font-semibold; }
+  h3,h4 { @apply font-heading font-medium; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-portfolio-primary; }
+}
+@layer utilities { .font-heading { font-family:var(--font-heading); } }
+@layer components {
+  .main-content { @apply ml-[300px]; }
+  .section-wrap { @apply px-[clamp(32px,8vw,120px)]; }
+  .side-label,.kicker,.eyebrow,.section-index,.scroll-cue,.card-number,.visual-caption { @apply font-body text-xs font-medium tracking-[0.04em]; }
+  .button { @apply inline-flex items-center gap-3 rounded-full px-6 py-3.5 font-heading text-sm font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none; }
+  .button-dark { @apply bg-gradient-to-r from-portfolio-primary to-portfolio-accent text-portfolio-on-primary shadow-md hover:brightness-105; }
+  .button-outline { @apply border-0 bg-transparent text-portfolio-ink hover:bg-transparent hover:text-portfolio-accent hover:shadow-none; }
+  .content-section { @apply py-[100px] pt-[105px]; }
+  .section-heading { @apply flex items-end justify-between; }
+  .section-heading h2,.footer h2 { @apply m-0 font-heading text-[clamp(36px,4.5vw,52px)] font-semibold leading-[1.1] tracking-[-0.03em]; }
+  .section-index { @apply pb-2 text-portfolio-muted; }
+  .section-lead { @apply my-4 mb-10 max-w-[62ch] text-base leading-[1.7] text-portfolio-muted; }
+  .scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .scroll-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+:root.theme-transitioning,
+:root.theme-transitioning *,
+:root.theme-transitioning *::before,
+:root.theme-transitioning *::after {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke;
+  transition-duration: 360ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto !important; }
+  .scroll-reveal { opacity: 1; transform: none; transition: none; }
+  :root.theme-transitioning,
+  :root.theme-transitioning *,
+  :root.theme-transitioning *::before,
+  :root.theme-transitioning *::after { transition-duration: 0ms; }
+}

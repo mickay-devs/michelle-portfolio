@@ -1,0 +1,61 @@
+@layer components {
+  .mobile-header { @apply hidden; }
+
+  @media (max-width: 1050px) {
+    .main-content { @apply ml-[260px]; }
+  }
+
+  @media (max-width: 700px) {
+    .main-content { @apply ml-0; }
+
+    /* ---------- Header bar ---------- */
+    .mobile-header {
+      @apply sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-portfolio-border bg-portfolio-ice px-5 text-portfolio-ink;
+    }
+    .mobile-header .brand { @apply flex min-w-0 items-center gap-3 rounded-sm; }
+    .mobile-header .brand-text { @apply grid min-w-0; }
+    .mobile-header .brand-name { @apply truncate text-sm; }
+    .mobile-header .brand-role { @apply mt-0.5 truncate text-[11px]; }
+    .mobile-actions { @apply flex shrink-0 items-center gap-2; }
+    .mobile-header .icon-button { @apply h-11 w-11; }
+
+    /* ---------- Dimmed page behind the open menu ---------- */
+    .mobile-scrim { @apply fixed inset-x-0 bottom-0 top-16; background: rgb(0 0 0 / 0.35); }
+
+    /* ---------- Menu panel ---------- */
+    .mobile-menu {
+      @apply absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-portfolio-border bg-portfolio-ice px-5 pb-5 pt-3 shadow-lg;
+      animation: mobile-menu-in 0.2s ease-out both;
+    }
+
+    /* Links sit on a thin rail with a blue marker, like the desktop sidebar */
+    .mobile-links { @apply relative grid gap-0.5; }
+    .mobile-links::before { content: ''; @apply absolute inset-y-0 left-0 w-px bg-portfolio-border; }
+    .mobile-links a {
+      @apply relative flex items-center gap-3 py-3.5 pl-4 pr-2 font-heading text-[15px] font-medium text-portfolio-muted transition duration-200 hover:translate-x-1 hover:text-portfolio-ink motion-reduce:transform-none motion-reduce:transition-none;
+    }
+    .mobile-links a.active { @apply font-semibold text-portfolio-ink; }
+    .mobile-links a.active svg { @apply text-portfolio-primary; }
+    .mobile-links a.active::before { content: ''; @apply absolute inset-y-0 left-0 w-0.5 bg-portfolio-primary; }
+
+    /* ---------- Menu footer: résumé circle and social links ---------- */
+    .mobile-menu-footer { @apply mt-4 flex items-center gap-3 border-t border-portfolio-border pt-4; }
+    .mobile-socials { @apply ml-auto; }
+    .social-row { @apply flex gap-[18px]; }
+
+    /* ---------- Keyboard focus ---------- */
+    .mobile-header a:focus-visible,
+    .mobile-header button:focus-visible {
+      @apply outline outline-2 outline-offset-2 outline-portfolio-primary;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-menu { animation: none; }
+    }
+  }
+}
+
+@keyframes mobile-menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,7 @@
+@layer components {
+ .social-list { @apply flex flex-wrap gap-2; }
+ .social-list a,.social-row a,.social-list .social-link-unavailable,.social-row .social-link-unavailable { @apply relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-portfolio-muted transition duration-200 hover:-translate-y-0.5 hover:bg-portfolio-soft hover:text-portfolio-accent motion-reduce:transform-none motion-reduce:transition-none; }
+ .social-list a:focus-visible,.social-row a:focus-visible { @apply outline outline-2 outline-offset-2 outline-portfolio-primary; }
+ .social-tooltip { @apply pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-portfolio-ink px-2.5 py-1.5 text-[11px] font-medium leading-none text-portfolio-ice opacity-0 shadow-md transition duration-150; }
+ .social-list a:hover .social-tooltip,.social-row a:hover .social-tooltip,.social-list a:focus-visible .social-tooltip,.social-row a:focus-visible .social-tooltip { @apply visible translate-y-0 opacity-100; }
+}

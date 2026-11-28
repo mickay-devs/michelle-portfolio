@@ -45,7 +45,6 @@
     .project-list { @apply grid-cols-1; }
     .project-card:nth-child(even) { @apply mt-0; }
   }
-
   /* ---------- Card ---------- */
   .project-card {
     @apply relative flex flex-col overflow-hidden rounded-2xl border border-portfolio-border bg-portfolio-surface/90 shadow-sm backdrop-blur-sm;
@@ -188,6 +187,9 @@
     scrollbar-width: none;
   }
   .project-modal::-webkit-scrollbar { display: none; }
+  @media (max-width: 1050px) {
+    .project-modal { max-width: 42rem; max-height: min(84vh, 760px); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .project-modal-backdrop, .project-modal { animation: none; }
   }

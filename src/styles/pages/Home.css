@@ -24,7 +24,24 @@
     font-size: clamp(44px, min(18cqw, 17svh), 150px);
   }
   .home-title span { @apply whitespace-nowrap; }
+  .home-word { @apply relative inline-block self-center; }
   .home-title-accent { color: var(--pink); }
+
+  /* Related symbols pop around each headline word on hover. */
+  .home-word-icon {
+    @apply pointer-events-none absolute z-10 text-portfolio-primary opacity-0 transition duration-300 ease-out motion-reduce:transition-none;
+    transform: translateY(6px) scale(0.45) rotate(-18deg);
+  }
+  .home-word-icon-a { right: -0.42em; top: -0.26em; }
+  .home-word-icon-b { left: -0.45em; bottom: -0.1em; }
+  .home-word-icon-c { right: 0.05em; bottom: -0.4em; }
+  .home-title-accent .home-word-icon { color: var(--pink); }
+  .home-word:hover .home-word-icon,
+  .home-word:active .home-word-icon { @apply translate-y-0 scale-100 rotate-0 opacity-100; }
+  .home-word:hover .home-word-icon-b,
+  .home-word:active .home-word-icon-b { transition-delay: 60ms; }
+  .home-word:hover .home-word-icon-c,
+  .home-word:active .home-word-icon-c { transition-delay: 120ms; }
 
   .home-sub {
     @apply m-0 max-w-[34ch] leading-snug text-portfolio-muted;
@@ -143,6 +160,8 @@
   /* Phones: the sticky top bar takes 64px, so the hero fills what is left */
   @media (max-width: 700px) {
     .home-page { @apply min-h-[calc(100svh-64px)] px-[22px]; }
+    .home-actions { @apply w-full flex-nowrap justify-center gap-2; }
+    .home-actions > a { @apply flex-none whitespace-nowrap gap-1.5 px-2 py-2 text-[12px]; }
   }
 
   /* Short windows (phones in landscape, very small laptops): drop the floating decoration and tighten up */

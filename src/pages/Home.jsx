@@ -1,4 +1,4 @@
-import { ArrowUpRight, BriefcaseBusiness, UserRound } from 'lucide-react'
+import { ArrowUpRight, Braces, BriefcaseBusiness, CircleHelp, CodeXml, Lightbulb, Sparkles, UserRound } from 'lucide-react'
 
 // `--i` sets the order of the gentle entrance animation (see Home.css).
 const rise = (i) => ({ '--i': i })
@@ -27,9 +27,23 @@ export default function Home({ onNavigate }) {
 
       <div className="home-center">
         <h1 className="home-title home-rise" style={rise(0)}>
-          <span>curiosity.</span>
-          <span className="home-title-accent">creativity.</span>
-          <span>code.</span>
+          <span className="home-word">
+            curiosity.
+            <CircleHelp className="home-word-icon home-word-icon-a" size={32} aria-hidden="true" />
+            <CircleHelp className="home-word-icon home-word-icon-b" size={24} aria-hidden="true" />
+            <CircleHelp className="home-word-icon home-word-icon-c" size={20} aria-hidden="true" />
+          </span>
+          <span className="home-word home-title-accent">
+            creativity.
+            <Sparkles className="home-word-icon home-word-icon-a" size={28} aria-hidden="true" />
+            <Lightbulb className="home-word-icon home-word-icon-b" size={30} aria-hidden="true" />
+            <Sparkles className="home-word-icon home-word-icon-c" size={20} aria-hidden="true" />
+          </span>
+          <span className="home-word">
+            code.
+            <CodeXml className="home-word-icon home-word-icon-a" size={30} aria-hidden="true" />
+            <Braces className="home-word-icon home-word-icon-b" size={24} aria-hidden="true" />
+          </span>
         </h1>
 
         <p className="home-sub home-rise" style={rise(1)}>

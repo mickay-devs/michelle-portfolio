@@ -6,7 +6,7 @@
   /* ---------- Text ---------- */
   .hero3-name { @apply m-0 flex flex-col font-display font-extrabold uppercase leading-[.98] tracking-[-2px] text-portfolio-ink; }
   .hero3-name-line { @apply flex flex-col; }
-  .hero3-hi { @apply mb-3 text-[clamp(28px,3.2vw,40px)] font-semibold normal-case leading-tight tracking-[-1px]; }
+  .hero3-hi { @apply mb-3 text-[clamp(22px,2.7vw,34px)] font-semibold normal-case leading-tight tracking-[-1px]; }
   .hero3-accent { @apply text-[clamp(48px,6.6vw,88px)] text-portfolio-primary; }
   /* Compact nickname accent; the letters and sparkle animate gently on hover. */
   .hero3-nick {
@@ -136,13 +136,16 @@
     .hero3-facts li { @apply justify-self-start text-left; }
     .hero3-actions { grid-area: actions; @apply mt-0 gap-x-7; }
     .hero3-photo { grid-area: photo; align-self: center; @apply max-w-[320px]; }
-    .hero3-accent { @apply text-[clamp(44px,5.7vw,60px)]; }
+    .hero3-accent { @apply text-[clamp(48px,6vw,62px)]; }
   }
   @media (min-width: 701px) and (max-width: 1050px) {
     .hero3-name-line { @apply flex-row flex-wrap justify-center gap-x-3; }
   }
   @media (min-width: 901px) and (max-width: 1050px) {
-    .hero3-grid { @apply gap-y-4; }
+    .hero3-grid {
+      @apply gap-y-4;
+      grid-template-areas: 'name name' 'nick photo' 'intro photo' 'facts facts' 'actions actions';
+    }
     .hero3-name-line { @apply justify-start; }
     .hero3-nick { @apply mt-0; }
     .hero3-intro,.hero3-nick-wrap + .hero3-intro { @apply mt-0; }
@@ -155,35 +158,36 @@
     }
     .hero3-photo { @apply max-w-[280px] justify-self-center; margin-bottom: 1.5rem; }
     .hero3-name { @apply items-center gap-3; }
-    .hero3-hi { @apply mb-0; }
+    .hero3-hi { @apply mb-0 text-[20px]; }
     .hero3-nick-wrap { @apply justify-self-center; }
     .hero3-nick { @apply mt-0; }
     .hero3-intro,.hero3-nick-wrap + .hero3-intro { @apply mt-0; }
     .hero3-intro { text-align: center; }
     .hero3-actions { @apply justify-center gap-3; }
-    .hero3-accent { @apply text-[clamp(44px,6vw,58px)]; }
+    .hero3-accent { @apply text-[clamp(46px,6.2vw,58px)]; }
   }
   @media (max-width: 700px) {
-    .hero3 { @apply min-h-0 pb-14 pt-10; }
+    .hero3 { @apply min-h-0 px-5 pb-14 pt-10; }
     .hero3-grid { @apply grid-cols-1 justify-items-center gap-4 text-center; }
     .hero3-copy { @apply w-full; }
     .hero3-photo { @apply order-first max-w-[240px] justify-self-center; margin-bottom: 1.5rem; }
     .hero3-name { @apply w-full items-center gap-3; }
     .hero3-hi { @apply mb-0; }
-    .hero3-accent { @apply text-[clamp(29px,9vw,38px)] tracking-[-1.5px]; white-space: nowrap; }
+    .hero3-accent { @apply text-[clamp(30px,9.5vw,40px)] tracking-[-1.5px]; white-space: nowrap; }
     .hero3-nick-wrap { @apply justify-self-center; }
     .hero3-nick { @apply mt-0; }
     .hero3-intro,.hero3-nick-wrap + .hero3-intro { @apply mt-0; }
     .hero3-intro { text-align: center; }
     .hero3-facts { @apply mt-0 grid-cols-1 justify-items-start gap-4 py-5; }
     .hero3-facts li { @apply justify-self-start text-left; }
-    .hero3-actions { @apply mt-0 justify-center gap-3; }
+    .hero3-actions { @apply mt-0 w-full flex-nowrap justify-center gap-2; }
+    .hero3-actions > a { @apply flex-none whitespace-nowrap gap-1.5 px-2 py-2 text-[12px]; }
     .hero3-orbit-solid { @apply right-[-30%] w-[420px]; }
     .hero3-orbit-dashed, .hero3-square, .hero3-plus-a { @apply hidden; }
     .hero3-glow-a { @apply h-[300px] w-[300px]; }
   }
   @media (max-width: 360px) {
-    .hero3-accent { @apply text-[clamp(29px,9vw,32px)]; }
+    .hero3-accent { @apply text-[clamp(30px,9vw,34px)]; }
   }
 }
 

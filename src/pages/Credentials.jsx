@@ -28,6 +28,15 @@ export default function Credentials() {
         <p className="section-lead">Learning beyond the classroom, one experience at a time.</p>
 
         <ol className="timeline">
+          <li className="timeline-item timeline-item-next">
+            <span className="timeline-year">Next</span>
+            <span className="timeline-dot" aria-hidden="true" />
+            <div className="timeline-content">
+              <h3><Sparkles size={18} strokeWidth={1.8} aria-hidden="true" />Eager to learn more</h3>
+              <p className="timeline-desc">New certifications and experiences will be added here as they are completed.</p>
+            </div>
+          </li>
+
           {timeline.map((item) => {
             const TypeIcon = iconForType(item.type)
             return (
@@ -59,15 +68,7 @@ export default function Credentials() {
             )
           })}
 
-          {/* Closing node: keeps the timeline open-ended and works even when the list is empty */}
-          <li className="timeline-item timeline-item-next">
-            <span className="timeline-year">Next</span>
-            <span className="timeline-dot" aria-hidden="true" />
-            <div className="timeline-content">
-              <h3><Sparkles size={18} strokeWidth={1.8} aria-hidden="true" />Eager to learn more</h3>
-              <p className="timeline-desc">New certifications and experiences will be added here as they’re completed.</p>
-            </div>
-          </li>
+
         </ol>
       </section>
 

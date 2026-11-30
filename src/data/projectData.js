@@ -6,6 +6,7 @@ import mindSyncLogo from '../image/projectLogo/MindSync-Logo.png'
 import phytoSanLogo from '../image/projectLogo/PhytoSan-Logo.png'
 import ctrlImage from '../image/projectImage/CTRL.png'
 
+// `repository`: add a link to show the "Explore Code" button. Leave it as '' to hide the button.
 export const projects = [
   {
     title: 'OsteoGrade',
@@ -19,7 +20,7 @@ export const projects = [
     institution: '',
     year: '',
     status: '',
-    repository: '',
+    repository: 'https://github.com/mmjcb/osteograde', // moved here from CTRL + Room, where it was pasted by mistake
     image: '/images/projectImage/OsteoGrade.png',
     logo: osteoLogo,
   },
@@ -35,7 +36,7 @@ export const projects = [
     institution: '',
     year: '',
     status: '',
-    repository: '',
+    repository: 'https://github.com/mmjcb/chick-en-kiosk-system.git',
     image: '/images/projectImage/Chick%20En%20Kiosk.png',
     logo: chickLogo,
   },
@@ -51,7 +52,7 @@ export const projects = [
     institution: '',
     year: '',
     status: '',
-    repository: '',
+    repository: 'https://github.com/mmjcb/group6_.htmlspecialchild_sdms.git',
     image: ctrlImage,
     logo: ctrlLogo,
   },
@@ -67,7 +68,7 @@ export const projects = [
     institution: '',
     year: '',
     status: '',
-    repository: '',
+    repository: 'https://www.figma.com/design/TiztIq9rikZlGSfUv1WOCm/DyslexiLearn-Prototype--1-?node-id=0-1&t=DLXoBQF4S9KagQy8-1',
     image: '/images/projectImage/DyslexiLearn.png',
     logo: dyslexiLearnLogo,
   },
@@ -83,7 +84,7 @@ export const projects = [
     institution: '',
     year: '',
     status: '',
-    repository: '',
+    repository: 'https://www.figma.com/design/l96Fsu0xGqjKEoRrtYH5eq/MINDSYNC-PROTOTYPE?node-id=0-1&t=WCMUUwjbnNMuA5uJ-1',
     image: '/images/projectImage/MindSync.png',
     logo: mindSyncLogo,
   },
@@ -100,7 +101,7 @@ export const projects = [
     institution: '',
     year: '',
     status: '',
-    repository: '',
+    repository: 'https://www.figma.com/design/DyIu4b6ujcDJStuW8iwXSJ/PhytoSan-Prototype?t=DLXoBQF4S9KagQy8-1',
     image: '/images/projectImage/PhytoSan.png',
     logo: phytoSanLogo,
   },

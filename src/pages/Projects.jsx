@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BedDouble, Bone, BookOpen, Building2, CalendarDays,
-  Check, CircleDot, Cpu, FileText, GitBranch, Headphones, Image as ImageIcon, Info, Layers,
-  ListChecks, ShoppingCart, Sprout, User, X,
+  Check, CircleDot, Code2, Cpu, FileText, Headphones, Image as ImageIcon, Info, Layers,
+  ListChecks, Palette, ShoppingCart, Sprout, User, X,
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { projects } from '../data/projectData'
@@ -112,6 +112,57 @@ function ModalHeading({ icon: Icon, children }) {
   )
 }
 
+// Animated repository button. Hover: the fill sweeps across, a shine passes over it, the icon tilts and the label
+// rolls to "Open repository". Click: a ripple spreads from the pointer, the arrow launches out of the button and
+// the label rolls to "Opening…". All of the motion lives in Project.css; this only tracks the click.
+function ExploreCodeButton({ href, title }) {
+  const isDesignLink = ['MindSync', 'PhytoSan', 'DyslexiLearn'].includes(title)
+  const exploreLabel = isDesignLink ? 'Explore Design' : 'Explore Code'
+  const openLabel = isDesignLink ? 'Open Figma' : 'Open repository'
+  const [clicks, setClicks] = useState(0) // changes on every click so the ripple element is replaced and replays
+  const [launched, setLaunched] = useState(false)
+  const timerRef = useRef(null)
+
+  useEffect(() => () => clearTimeout(timerRef.current), [])
+
+  const handleClick = (event) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    // Keyboard activation has no pointer position (detail is 0), so the ripple starts from the centre instead
+    const fromKeyboard = event.detail === 0
+    event.currentTarget.style.setProperty('--rx', `${fromKeyboard ? box.width / 2 : event.clientX - box.left}px`)
+    event.currentTarget.style.setProperty('--ry', `${fromKeyboard ? box.height / 2 : event.clientY - box.top}px`)
+    setClicks((count) => count + 1)
+    setLaunched(true)
+    clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setLaunched(false), 1600)
+  }
+
+  return (
+    <a
+      className={`project-repository${launched ? ' is-launched' : ''}`}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${exploreLabel} for ${title} (opens in a new tab)`}
+      onClick={handleClick}
+    >
+      <span className="explore-fill" aria-hidden="true" />
+      {clicks > 0 && <span key={clicks} className="explore-ripple" aria-hidden="true" />}
+      <span className="explore-icon" aria-hidden="true">
+        {isDesignLink ? <Palette size={16} strokeWidth={2} /> : <Code2 size={16} strokeWidth={2} />}
+      </span>
+      <span className="explore-label" aria-hidden="true">
+        <span className="explore-roll">
+          <span>{exploreLabel}</span>
+          <span>{openLabel}</span>
+          <span>Opening…</span>
+        </span>
+      </span>
+      <span className="explore-arrow" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2} /></span>
+    </a>
+  )
+}
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [page, setPage] = useState(0)
@@ -154,7 +205,7 @@ export default function Projects() {
         { label: 'Status', value: p.status, icon: CircleDot },
       ].filter((fact) => fact.value)
     : []
-  const hasMain = !!p && !!(p.description || p.role || p.contributions?.length)
+  const hasMain = !!p && !!(p.description || p.role || p.contributions?.length || p.repository)
   const hasAside = !!p && !!(facts.length || p.technologies?.length || p.repository)
 
   return (
@@ -266,6 +317,8 @@ export default function Projects() {
               <div className={`project-modal-grid${hasMain && hasAside ? '' : ' project-modal-grid-single'}`}>
                 {hasMain && (
                   <div className="project-modal-main">
+                    {p.repository && <ExploreCodeButton href={p.repository} title={p.title} />}
+
                     {p.description && (
                       <section className="project-modal-section">
                         <ModalHeading icon={FileText}>Overview</ModalHeading>
@@ -312,13 +365,6 @@ export default function Projects() {
                       </section>
                     )}
 
-                    {p.repository && (
-                      <a className="project-repository" href={p.repository} target="_blank" rel="noreferrer">
-                        <GitBranch size={16} aria-hidden="true" />
-                        View repository
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                      </a>
-                    )}
                   </aside>
                 )}
               </div>

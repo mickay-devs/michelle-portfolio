@@ -79,7 +79,7 @@ export default function App() {
   }
 
   return <>
-    <Sidebar active={active} onNavigate={navigate} isDark={isDark} onToggleTheme={toggleTheme} />
+    <Sidebar active={active} onNavigate={navigate} isDark={isDark} onToggleTheme={toggleTheme} isOpen={menuOpen} onToggleMenu={() => setMenuOpen(open => !open)} />
     <MobileHeader isOpen={menuOpen} onToggle={() => setMenuOpen(open => !open)} onNavigate={navigate} active={active} isDark={isDark} onToggleTheme={toggleTheme} />
     <main className="main-content font-sans">
       <Home onNavigate={navigate} />

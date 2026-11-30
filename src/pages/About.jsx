@@ -32,6 +32,7 @@ export default function About() {
 
       <div className="hero3-grid">
         <div className="hero3-copy">
+          <div className="hero3-story">
           <h1 className="hero3-name hero3-rise" style={rise(0)}>
             <span className="hero3-hi">Hello! I am</span>
             <span className="hero3-name-line">
@@ -59,6 +60,7 @@ export default function About() {
             web technologies. I enjoy turning ideas into software solutions and
             learning through hands-on projects.
           </p>
+          </div>
 
           <ul className="hero3-facts hero3-rise" style={rise(3)}>
             {facts.map(({ icon: Icon, label, value }) => (

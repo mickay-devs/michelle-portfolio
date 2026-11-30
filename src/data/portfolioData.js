@@ -14,8 +14,8 @@ export const skillGroups = [
   { title: 'Mobile Development', skills: [{ name: 'Flutter' }] },
   { title: 'Database', skills: [{ name: 'PostgreSQL' }, { name: 'MariaDB' }] },
   { title: 'UI/UX Design', skills: [{ name: 'Figma' }, { name: 'Canva' }] },
-  { title: 'Development Tools', skills: [{ name: 'GitHub' }, { name: 'Git' }, { name: 'Visual Studio Code' }] },
-  { title: 'Productivity Tools', skills: [{ name: 'Microsoft Word' }, { name: 'Microsoft Excel' }, { name: 'Microsoft PowerPoint' }] },
+  { title: 'Development Tools', skills: [{ name: 'GitHub' }, { name: 'Git' }, { name: 'VS Code' }] },
+  { title: 'Productivity Tools', skills: [{ name: 'Word' }, { name: 'Excel' }, { name: 'PowerPoint' }] },
 ]
 
 export const certifications = []

@@ -5,6 +5,10 @@
     .main-content { @apply ml-[210px]; }
   }
 
+  @media (min-width: 701px) and (max-width: 1023px) {
+    .main-content { @apply ml-0; }
+  }
+
   @media (max-width: 700px) {
     .main-content { @apply ml-0; }
 

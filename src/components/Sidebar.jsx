@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Award, BriefcaseBusiness, CodeXml, House, UserRound } from 'lucide-react'
+import { Award, BriefcaseBusiness, CodeXml, House, Menu, UserRound } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import profileImage from '../image/michelle-bitalac.png'
 
@@ -65,43 +65,57 @@ function Brand({ onNavigate }) {
   )
 }
 
-export default function Sidebar({ active, onNavigate, isDark, onToggleTheme }) {
+export default function Sidebar({ active, onNavigate, isDark, onToggleTheme, isOpen, onToggleMenu }) {
   const activeIndex = navigationSections.findIndex(({ id }) => id === active)
 
   return (
-    <aside className="sidebar">
-      <div className="side-profile">
-        <div className="side-profile-header">
-          <Brand onNavigate={onNavigate} />
-          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+    <>
+      <aside id="tablet-sidebar" className={`sidebar${isOpen ? ' is-open' : ''}`}>
+        <div className="side-profile">
+          <div className="side-profile-header">
+            <Brand onNavigate={onNavigate} />
+            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+          </div>
         </div>
-      </div>
 
-      {/* The highlight is one shared marker that glides to the current section (--i is its position). */}
-      <nav className="side-nav" style={{ '--i': Math.max(activeIndex, 0) }} aria-label="Main navigation">
-        <span className={`side-marker${activeIndex < 0 ? ' is-hidden' : ''}`} aria-hidden="true" />
-        {navigationSections.map(({ id, label, icon: Icon }) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            onClick={() => onNavigate(id)}
-            className={active === id ? 'active' : ''}
-            aria-current={active === id ? 'location' : undefined}
-          >
-            <Icon size={18} aria-hidden="true" />
-            <span>{label}</span>
-          </a>
-        ))}
-      </nav>
+        {/* The highlight is one shared marker that glides to the current section (--i is its position). */}
+        <nav className="side-nav" style={{ '--i': Math.max(activeIndex, 0) }} aria-label="Main navigation">
+          <span className={`side-marker${activeIndex < 0 ? ' is-hidden' : ''}`} aria-hidden="true" />
+          {navigationSections.map(({ id, label, icon: Icon }, index) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              style={{ '--tablet-nav-index': index }}
+              onClick={() => onNavigate(id)}
+              className={active === id ? 'active' : ''}
+              aria-current={active === id ? 'location' : undefined}
+            >
+              <Icon size={18} aria-hidden="true" />
+              <span>{label}</span>
+            </a>
+          ))}
+        </nav>
 
-      <div className="side-bottom">
-        <LocalTime />
-        <div className="side-arches" aria-hidden="true">
-          <span />
-          <span />
-          <span />
+        <div className="side-bottom">
+          <LocalTime />
+          <div className="side-arches" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+      <button
+        type="button"
+        className={`tablet-sidebar-toggle${isOpen ? ' is-open' : ''}`}
+        aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+        aria-expanded={isOpen}
+        aria-controls="tablet-sidebar"
+        onClick={onToggleMenu}
+      >
+        <Menu size={21} strokeWidth={2} aria-hidden="true" />
+      </button>
+      {isOpen && <div className="tablet-sidebar-scrim" onClick={onToggleMenu} aria-hidden="true" />}
+    </>
   )
 }

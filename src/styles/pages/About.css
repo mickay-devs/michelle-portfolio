@@ -139,19 +139,23 @@
     .hero3-accent { @apply text-[clamp(48px,6vw,62px)]; }
   }
   @media (min-width: 701px) and (max-width: 1050px) {
-    .hero3-name-line { @apply flex-row flex-wrap justify-center gap-x-3; }
+    .hero3-name-line { @apply flex-col items-start justify-start gap-0; }
   }
-  @media (min-width: 901px) and (max-width: 1050px) {
+  @media (min-width: 701px) and (max-width: 1050px) {
     .hero3-grid {
-      @apply gap-y-4;
-      grid-template-areas: 'name name' 'nick photo' 'intro photo' 'facts facts' 'actions actions';
+      @apply gap-y-2;
+      grid-template-areas: 'story photo' 'facts facts' 'actions actions';
     }
-    .hero3-name-line { @apply justify-start; }
-    .hero3-nick { @apply mt-0; }
-    .hero3-intro,.hero3-nick-wrap + .hero3-intro { @apply mt-0; }
+    .hero3-story { grid-area: story; @apply flex flex-col items-start; }
+    .hero3-name { grid-area: auto; @apply gap-1; }
+    .hero3-name-line { @apply flex-col items-start justify-start gap-0; }
+    .hero3-nick-wrap { grid-area: auto; }
+    .hero3-nick { @apply mt-2; }
+    .hero3-intro { grid-area: auto; @apply mt-3; }
+    .hero3-photo { grid-area: photo; grid-row: auto; }
     .hero3-facts { @apply mt-0 gap-y-4 py-4; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 700px) {
     .hero3-grid {
       @apply grid-cols-1 justify-items-center gap-4 text-center;
       grid-template-areas: 'photo' 'name' 'nick' 'intro' 'facts' 'actions';
@@ -170,6 +174,7 @@
     .hero3 { @apply min-h-0 px-5 pb-14 pt-10; }
     .hero3-grid { @apply grid-cols-1 justify-items-center gap-4 text-center; }
     .hero3-copy { @apply w-full; }
+    .hero3-story { display: contents; }
     .hero3-photo { @apply order-first max-w-[240px] justify-self-center; margin-bottom: 1.5rem; }
     .hero3-name { @apply w-full items-center gap-3; }
     .hero3-hi { @apply mb-0; }

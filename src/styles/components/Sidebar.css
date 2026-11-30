@@ -61,6 +61,46 @@
     .brand-name { @apply text-xs; }
     .side-nav a { @apply text-[13px]; }
   }
+  @media (min-width: 701px) and (max-width: 1023px) {
+    .sidebar {
+      transform: translateX(-96%) scaleX(0.96);
+      transform-origin: left center;
+      opacity: 0.65;
+      clip-path: inset(0 4% 0 0 round 0 1rem 1rem 0);
+      visibility: hidden;
+      transition: transform 420ms cubic-bezier(0.2, 0.85, 0.25, 1), opacity 260ms ease, clip-path 420ms ease, visibility 0s linear 420ms;
+    }
+    .sidebar.is-open {
+      transform: translateX(0) scaleX(1);
+      opacity: 1;
+      clip-path: inset(0 round 0);
+      visibility: visible;
+      transition-delay: 0s;
+    }
+    .sidebar.is-open .side-profile,
+    .sidebar.is-open .side-bottom { animation: tablet-sidebar-content-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .sidebar.is-open .side-nav a {
+      animation: tablet-sidebar-link-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(var(--tablet-nav-index, 0) * 45ms + 90ms);
+    }
+    .tablet-sidebar-toggle {
+      @apply fixed left-0 top-4 z-40 grid h-11 w-11 place-items-center rounded-r-xl border border-l-0 border-portfolio-border bg-portfolio-primary text-white shadow-md transition-[left,background-color,box-shadow] duration-[420ms] hover:bg-portfolio-accent hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-primary;
+      transition-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+    .tablet-sidebar-toggle svg { transition: transform 420ms cubic-bezier(0.2, 0.85, 0.25, 1); }
+    .tablet-sidebar-toggle.is-open { left: 210px; }
+    .tablet-sidebar-toggle.is-open svg { transform: rotate(180deg); }
+    .tablet-sidebar-scrim { @apply fixed inset-0 z-[19] bg-black/35; }
+    .tablet-sidebar-scrim { animation: tablet-sidebar-scrim-in 260ms ease both; }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar, .tablet-sidebar-toggle, .tablet-sidebar-toggle svg { transition: none !important; animation: none !important; }
+      .sidebar.is-open .side-profile, .sidebar.is-open .side-bottom, .sidebar.is-open .side-nav a,
+      .tablet-sidebar-scrim { animation: none !important; }
+    }
+  }
+  @media (min-width: 1024px), (max-width: 700px) {
+    .tablet-sidebar-toggle, .tablet-sidebar-scrim { @apply hidden; }
+  }
   @media(max-width:700px) { .sidebar { @apply hidden; } }
   /* Short screens: tighter rows, and the arch motif steps aside so nothing needs scrolling */
   @media(max-height:740px) {
@@ -76,3 +116,19 @@
   from { opacity: 0; transform: rotate(-35deg) scale(0.7); }
   to { opacity: 1; transform: rotate(0) scale(1); }
 }
+
+@keyframes tablet-sidebar-content-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tablet-sidebar-link-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tablet-sidebar-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+

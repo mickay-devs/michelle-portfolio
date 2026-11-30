@@ -31,8 +31,8 @@
     .menu-toggle[aria-expanded='true'] .icon-open { @apply -rotate-90 scale-50 opacity-0; }
     .menu-toggle[aria-expanded='true'] .icon-close { @apply rotate-0 scale-100 opacity-100; }
 
-    /* ---------- Dimmed page behind the open menu ---------- */
-    .mobile-scrim { @apply fixed inset-0 backdrop-blur-md; background: rgb(0 0 0 / 0.35); }
+    /* ---------- Softly blurred page behind the open menu; keep the header clear ---------- */
+    .mobile-scrim { @apply fixed inset-x-0 bottom-0 top-16 backdrop-blur-sm; background: rgb(0 0 0 / 0.35); }
 
     /* ---------- Menu panel ---------- */
     .mobile-menu {
